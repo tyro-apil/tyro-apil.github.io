@@ -1,0 +1,16 @@
+{{ define "main" }}
+<article>
+  <header class="page-header">
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="tagline">{{ . }}</p>{{ end }}
+    {{ with .Params.tech_stack }}<p class="meta">{{ delimit . " · " }}</p>{{ end }}
+    <p class="links">
+      {{ with .Params.github_url }}<a href="{{ . }}" rel="noopener">Source code</a>{{ end }}
+      {{ with .Params.live_url }}<a href="{{ . }}" rel="noopener">Live demo</a>{{ end }}
+    </p>
+  </header>
+  {{ with .Params.image }}{{ partial "images/responsive.html" (dict "src" . "alt" $.Title "class" "project-image") }}{{ end }}
+  {{ .Content }}
+</article>
+{{ partial "backlinks.html" . }}
+{{ end }}

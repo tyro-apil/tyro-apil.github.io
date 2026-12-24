@@ -1,0 +1,6 @@
+{{- /* Loads only a thumbnail until clicked; the full player costs several megabytes. */ -}}
+{{- $id := .Get 0 -}}
+{{- $style := "<style>*{margin:0}a{display:grid;place-items:center;height:100vh;background:url(https://i.ytimg.com/vi/%s/hqdefault.jpg) center/cover}span{font:2rem sans-serif;color:#fff;background:#000b;padding:.5rem 1.5rem;border-radius:.75rem}</style>" -}}
+{{- $link := "<a href='https://www.youtube-nocookie.com/embed/%s?autoplay=1' aria-label='Play video'><span>▶</span></a>" -}}
+<iframe class="video" title="YouTube video" loading="lazy" allow="autoplay; fullscreen; encrypted-media" allowfullscreen
+  srcdoc="{{ printf (print $style $link) $id $id }}"></iframe>

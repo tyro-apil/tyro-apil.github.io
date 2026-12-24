@@ -1,0 +1,12 @@
+{{- /* [](other-page.md) resolves to that page and uses its title as the link text. */ -}}
+{{- $url := urls.Parse .Destination -}}
+{{- if and (not $url.IsAbs) (strings.HasSuffix $url.Path ".md") -}}
+  {{- with .Page.GetPage $url.Path -}}
+<a href="{{ .RelPermalink }}{{ with $url.Fragment }}#{{ . }}{{ end }}"{{ with $.Title }} title="{{ . }}"{{ end }}>{{ $.Text | default .Title }}</a>
+  {{- else -}}
+    {{- warnf "%s links to missing page %q" .Page.File.Path .Destination -}}
+<span class="missing-page" title="Not written yet">{{ .Text | default (path.BaseName $url.Path) }}</span>
+  {{- end -}}
+{{- else -}}
+<a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if in (slice "http" "https") $url.Scheme }} rel="noopener"{{ end }}>{{ .Text }}</a>
+{{- end -}}

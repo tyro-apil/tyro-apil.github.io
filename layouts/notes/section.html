@@ -1,0 +1,6 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+{{ partial "notes-graph.html" . }}
+{{ partial "page-list.html" .RegularPagesRecursive.ByDate.Reverse }}
+{{ end }}

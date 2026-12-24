@@ -1,40 +1,38 @@
-baseurl = "https://apilchaudhary.com.np"
+baseURL = "https://apilchaudhary.com.np/"
 title = "Apil Chaudhary"
-theme = "hugo-coder"
-languagecode = "en"
-defaultcontentlanguage = "en"
-
-
-[pagination]
-pagerSize = 20
-
-[markup.highlight]
-style = "monokai"
+locale = "en"
+timeZone = "Asia/Kathmandu"
 
 [params]
-  author = "Apil Chaudhary"
-  info = "Robotics & AI | Cloud Computing"
+  tagline = "Robotics & AI | Cloud Computing"
   description = "Apil Chaudhary's personal website"
-  keywords = "blog,developer,personal"
-  avatarurl = "images/avatar.webp"
-  #gravatar = "apil.chaudhary1@gmail.com"
-
-  # faviconSVG = "/img/favicon.svg"
-  # favicon_32 = "/img/favicon-32x32.png"
-  # favicon_16 = "/img/favicon-16x16.png"
-
+  avatar = "images/avatar.webp"
   since = 2025
+  dateFormat = "Jan 2, 2006"
 
-  enableTwemoji = true
+[[params.social]]
+  name = "GitHub"
+  url = "https://github.com/tyro-apil/"
+[[params.social]]
+  name = "LinkedIn"
+  url = "https://www.linkedin.com/in/apil-chaudhary/"
 
-  colorScheme = "auto"
-  hidecolorschemetoggle = false
-
-  customCSS = ["css/custom.css"]
-  # customSCSS = ["scss/custom.scss"]
-  # customJS = ["js/custom.js"]
-
-  katex = true
+[[menus.main]]
+  name = "Projects"
+  pageRef = "/projects"
+  weight = 1
+[[menus.main]]
+  name = "Blog"
+  pageRef = "/posts"
+  weight = 2
+[[menus.main]]
+  name = "Notes"
+  pageRef = "/notes"
+  weight = 3
+[[menus.main]]
+  name = "About"
+  pageRef = "/about"
+  weight = 4
 
 [taxonomies]
   category = "categories"
@@ -42,36 +40,14 @@ style = "monokai"
   tag = "tags"
   author = "authors"
 
-# Social links
-[[params.social]]
-  name = "Github"
-  icon = "fa-brands fa-github fa-2x"
-  weight = 1
-  url = "https://github.com/tyro-apil/"
-[[params.social]]
-name = "LinkedIn"
-icon = "fa-brands fa-linkedin fa-2x"
-weight = 2
-url = "https://www.linkedin.com/in/apil-chaudhary/"
+[markup.highlight]
+  style = "monokai"
 
-# Menu links
-[[menu.main]]
-  name = "Projects"
-  weight = 2
-  url = "projects/"
-[[menu.main]]
-  name = "Blog"
-  weight = 3
-  url  = "posts/"
-[[menu.main]]
-  name = "Tutorial"
-  weight = 5
-  url = "tutorials/"
-[[menu.main]]
-  name = "About"
-  weight = 6
-  url = "about/"
+[markup.goldmark.extensions.passthrough]
+  enable = true
+  [markup.goldmark.extensions.passthrough.delimiters]
+    block = [["$$", "$$"], ['\[', '\]']]
+    inline = [["$", "$"], ['\(', '\)']]
 
-[caches]
-  [caches.images]
-    dir = ":cacheDir/images"
+[caches.images]
+  dir = ":cacheDir/images"

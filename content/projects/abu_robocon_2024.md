@@ -4,7 +4,6 @@ description: "an Asian-Oceanian college robot competition, founded in 2002 by As
 image: "/images/abu_robocon/2024/mr_closeup.jpeg"
 weight: 1
 date: 2026-01-29
-github_url: "https://github.com/tyro-apil/weather-dashboard"
 tech_stack: ["ROS2", "Python", "OpenCV", "YOLOv8"]
 tags: ["Robocon", "Computer Vision", "camera", "perception"]
 ---

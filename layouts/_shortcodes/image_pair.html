@@ -1,0 +1,5 @@
+{{ $sizes := "(max-width: 40rem) 100vw, 23rem" }}
+<div class="image-pair">
+  {{ partial "images/figure.html" (dict "src" (.Get "image1") "alt" (.Get "alt1") "caption" (.Get "caption1") "sizes" $sizes) }}
+  {{ partial "images/figure.html" (dict "src" (.Get "image2") "alt" (.Get "alt2") "caption" (.Get "caption2") "sizes" $sizes) }}
+</div>

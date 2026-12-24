@@ -1,0 +1,5 @@
+{{- if (urls.Parse .Destination).IsAbs -}}
+<img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}" loading="lazy">
+{{- else -}}
+{{- partial "images/responsive.html" (dict "src" .Destination "alt" .PlainText) -}}
+{{- end -}}

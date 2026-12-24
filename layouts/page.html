@@ -1,0 +1,20 @@
+{{ define "main" }}
+<article>
+  <header class="page-header">
+    <h1>{{ .Title }}</h1>
+    {{ if in (slice "posts" "notes") .Section }}{{ partial "page-meta.html" . }}{{ end }}
+  </header>
+  {{ with .Params.externalLink }}
+  <p>{{ $.Description }}</p>
+  <p><a href="{{ . }}">Continue to {{ $.Title }} ↗</a></p>
+  {{ end }}
+  {{ if ge (len .Fragments.HeadingsMap) 3 }}
+  <details class="toc">
+    <summary>Contents</summary>
+    {{ .TableOfContents }}
+  </details>
+  {{ end }}
+  {{ .Content }}
+</article>
+{{ partial "backlinks.html" . }}
+{{ end }}

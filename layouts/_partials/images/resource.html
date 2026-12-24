@@ -1,0 +1,5 @@
+{{- $image := resources.Get (strings.TrimPrefix "/" .) -}}
+{{- if not $image -}}
+  {{- errorf "Image not found in assets/: %s" . -}}
+{{- end -}}
+{{- return $image -}}

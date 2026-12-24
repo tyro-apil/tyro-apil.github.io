@@ -1,0 +1,5 @@
+{{- $type := .Get 0 -}}
+<aside class="notice notice-{{ $type }}">
+  <p class="notice-title">{{ .Get 1 | default $type | humanize }}</p>
+  {{ .Inner | .Page.RenderString (dict "display" "block") }}
+</aside>

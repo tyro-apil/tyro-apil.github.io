@@ -1,0 +1,33 @@
+{{ define "main" }}
+<section class="intro">
+  {{- $avatar := (partial "images/resource.html" site.Params.avatar).Resize "256x256 webp q85" }}
+  <img class="avatar" src="{{ $avatar.RelPermalink }}" width="128" height="128" alt="Portrait of {{ site.Title }}" fetchpriority="high">
+  <div>
+    <h1>{{ site.Title }}</h1>
+    <p class="tagline">{{ site.Params.tagline }}</p>
+    {{ .Content }}
+    <p class="links">
+      {{- range site.Params.social }}
+      <a href="{{ .url }}" rel="me noopener">{{ .name }}</a>
+      {{- end }}
+    </p>
+  </div>
+</section>
+
+{{ with site.GetPage "/projects" }}
+<section>
+  <header class="section-header"><h2>Projects</h2><a href="{{ .RelPermalink }}">All projects</a></header>
+  <div class="cards">
+    {{ range first 2 .RegularPages }}{{ partial "project-card.html" . }}{{ end }}
+  </div>
+</section>
+{{ end }}
+
+{{ range slice (dict "path" "/posts" "title" "Blog" "all" "All posts") (dict "path" "/notes" "title" "Recent notes" "all" "All notes") }}
+{{ $section := site.GetPage .path }}
+<section>
+  <header class="section-header"><h2>{{ .title }}</h2><a href="{{ $section.RelPermalink }}">{{ .all }}</a></header>
+  {{ partial "page-list.html" (first 5 $section.RegularPagesRecursive.ByDate.Reverse) }}
+</section>
+{{ end }}
+{{ end }}
