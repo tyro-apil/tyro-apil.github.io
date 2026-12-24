@@ -1,7 +1,7 @@
 {
   "$schema": "https://frontmatter.codes/frontmatter.schema.json",
   "frontMatter.framework.id": "hugo",
-  "frontMatter.content.publicFolder": "static",
+  "frontMatter.content.publicFolder": "assets",
   "frontMatter.preview.host": "http://localhost:1313",
   "frontMatter.content.pageFolders": [
     {
@@ -9,12 +9,12 @@
       "path": "[[workspace]]/content/posts"
     },
     {
-      "title": "tutorials",
-      "path": "[[workspace]]/content/tutorials"
-    },
-    {
       "title": "notes",
       "path": "[[workspace]]/content/notes"
+    },
+    {
+      "title": "projects",
+      "path": "[[workspace]]/content/projects"
     }
   ],
   "frontMatter.git.enabled": true
