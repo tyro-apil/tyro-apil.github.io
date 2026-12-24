@@ -1,6 +1,5 @@
 ---
-title: "About"
-date: 2025-05-11
+title: About
 ---
 
 Hi, I'm **Apil Chaudhary**, a final year Computer Engineering Undergraduate Student at Pulchowk Engineering Campus, Tribhuvan University. I am a member of [Robotics Club, Pulchowk Campus](https://robotics.pcampus.edu.np) and [AWS Cloud Clubs - IOE Pulchowk](https://www.facebook.com/awscloudclub.ioepul/).

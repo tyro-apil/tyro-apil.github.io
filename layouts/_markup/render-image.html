@@ -1,5 +1,14 @@
-{{- if (urls.Parse .Destination).IsAbs -}}
-<img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}" loading="lazy">
+{{- $url := urls.Parse .Destination -}}
+{{- if eq $url.Host "www.youtube.com" -}}
+  {{- partial "youtube.html" (dict "id" ($url.Query.Get "v") "title" .PlainText) -}}
 {{- else -}}
-{{- partial "images/responsive.html" (dict "src" .Destination "alt" .PlainText) -}}
-{{- end -}}
+{{- /* Files named *-diagram.* are inverted in dark mode. */ -}}
+<span class="{{ cond (strings.Contains $url.Path "-diagram.") "diagram" "photo" }}" role="figure">
+  {{- if $url.IsAbs -}}
+  <img src="{{ .Destination }}" alt="{{ .PlainText }}" loading="lazy">
+  {{- else -}}
+  {{- partial "images/responsive.html" (dict "src" $url.Path "alt" .PlainText) -}}
+  {{- end -}}
+  {{- with .Title }}<span class="caption">{{ . }}</span>{{ end -}}
+</span>
+{{- end }}

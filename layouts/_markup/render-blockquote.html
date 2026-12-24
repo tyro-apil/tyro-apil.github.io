@@ -1,0 +1,8 @@
+{{- if eq .Type "alert" -}}
+<aside class="notice notice-{{ .AlertType }}">
+  <p class="notice-title">{{ humanize .AlertType }}</p>
+  {{ .Text }}
+</aside>
+{{- else -}}
+<blockquote>{{ .Text }}</blockquote>
+{{- end -}}

@@ -16,18 +16,19 @@
 
 {{ with site.GetPage "/projects" }}
 <section>
-  <header class="section-header"><h2>Projects</h2><a href="{{ .RelPermalink }}">All projects</a></header>
+  <header class="section-header"><h2>Projects</h2><a href="{{ .RelPermalink }}">View all</a></header>
   <div class="cards">
     {{ range first 2 .RegularPages }}{{ partial "project-card.html" . }}{{ end }}
   </div>
 </section>
 {{ end }}
 
-{{ range slice (dict "path" "/posts" "title" "Blog" "all" "All posts") (dict "path" "/notes" "title" "Recent notes" "all" "All notes") }}
-{{ $section := site.GetPage .path }}
+{{ range slice "/posts" "/notes" }}
+{{ with site.GetPage . }}
 <section>
-  <header class="section-header"><h2>{{ .title }}</h2><a href="{{ $section.RelPermalink }}">{{ .all }}</a></header>
-  {{ partial "page-list.html" (first 5 $section.RegularPagesRecursive.ByDate.Reverse) }}
+  <header class="section-header"><h2>{{ .Title }}</h2><a href="{{ .RelPermalink }}">View all</a></header>
+  {{ partial "page-list.html" (first 5 .RegularPagesRecursive.ByDate.Reverse) }}
 </section>
+{{ end }}
 {{ end }}
 {{ end }}

@@ -4,7 +4,7 @@
     <h1>{{ .Title }}</h1>
     {{ if in (slice "posts" "notes") .Section }}{{ partial "page-meta.html" . }}{{ end }}
   </header>
-  {{ with .Params.externalLink }}
+  {{ with .Params.external_url }}
   <p>{{ $.Description }}</p>
   <p><a href="{{ . }}">Continue to {{ $.Title }} ↗</a></p>
   {{ end }}

@@ -1,4 +1,4 @@
-+++
-title = "Projects"
-description = "My projects and work"
-+++
+---
+title: Projects
+description: My projects and work
+---

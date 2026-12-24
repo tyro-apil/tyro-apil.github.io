@@ -35,19 +35,22 @@ timeZone = "Asia/Kathmandu"
   weight = 4
 
 [taxonomies]
-  category = "categories"
-  series = "series"
   tag = "tags"
-  author = "authors"
 
 [markup.highlight]
   style = "monokai"
 
+[markup.goldmark.parser]
+  wrapStandAloneImageWithinParagraph = false
+
+[markup.goldmark.renderer]
+  hardWraps = true
+
 [markup.goldmark.extensions.passthrough]
   enable = true
   [markup.goldmark.extensions.passthrough.delimiters]
-    block = [["$$", "$$"], ['\[', '\]']]
-    inline = [["$", "$"], ['\(', '\)']]
+    block = [["$$", "$$"]]
+    inline = [["$", "$"]]
 
 [caches.images]
   dir = ":cacheDir/images"

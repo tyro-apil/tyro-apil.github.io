@@ -1,4 +1,5 @@
-+++
-title = "Blog"
-aliases = ["/tutorials/"]
-+++
+---
+title: Blog
+aliases:
+  - /tutorials/
+---

@@ -3,12 +3,8 @@
   {{- if gt .Lastmod .Date }} · edited {{ .Lastmod.Format site.Params.dateFormat }}{{ end }}
   {{- if .Content }} · {{ .ReadingTime }} min read{{ end }}
 </p>
-{{- $terms := slice }}
-{{- range slice "categories" "series" "tags" }}
-  {{- $terms = $terms | append ($.GetTerms .) }}
-{{- end }}
-{{- with $terms }}
-<p class="terms">
+{{- with .GetTerms "tags" }}
+<p class="tags">
   {{- range . }}
   <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
   {{- end }}
