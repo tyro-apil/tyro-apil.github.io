@@ -1,1 +1,1 @@
-{{- transform.ToMath .Inner (dict "output" "mathml" "displayMode" (eq .Type "block")) -}}
+{{- transform.ToMath .Inner (dict "output" "mathml" "displayMode" (eq .Type "block") "throwOnError" false) -}}
