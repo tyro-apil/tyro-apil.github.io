@@ -5,8 +5,8 @@
     {{ with .Description }}<p class="tagline">{{ . }}</p>{{ end }}
     {{ with .Params.tech_stack }}<p class="meta">{{ delimit . " · " }}</p>{{ end }}
     <p class="links">
-      {{ with .Params.github_url }}<a href="{{ . }}" rel="noopener">Source code</a>{{ end }}
-      {{ with .Params.live_url }}<a href="{{ . }}" rel="noopener">Live demo</a>{{ end }}
+      {{ with .Params.github_url }}<a href="{{ . }}">Source code</a>{{ end }}
+      {{ with .Params.live_url }}<a href="{{ . }}">Live demo</a>{{ end }}
     </p>
   </header>
   {{ with .Params.image }}{{ partial "images/responsive.html" (dict "src" . "alt" $.Title "class" "project-image") }}{{ end }}
