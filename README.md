@@ -42,4 +42,4 @@ The graph on `/notes/` is drawn from the links between pages and coloured by eac
 
 Pull requests are built and checked for broken internal links. Pushes to `main` are too, then deployed to GitHub Pages.
 
-The Hugo version is set once, in `.devcontainer/devcontainer.json`. The editor version is set in `static/admin/index.html`; when changing it, update its `integrity` hash as well.
+The Hugo version is set once, in `.devcontainer/devcontainer.json`. The editor version is set in `static/admin/index.html`; when changing it, update its `integrity` hash and the version in the Content-Security-Policy as well.

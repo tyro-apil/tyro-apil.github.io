@@ -33,6 +33,7 @@ collections:
       - &title { name: title, label: Title }
       - &date { name: date, label: Date, widget: datetime, type: date, default: "{{now}}" }
       - &lastmod { name: lastmod, label: Last edited, widget: datetime, type: date, auto_now: true }
+      - &draft { name: draft, label: Draft, widget: boolean, default: false, hint: Turn on to save without publishing }
       - &tags { name: tags, label: Tags, widget: list, required: false }
       - &body
         name: body
@@ -53,7 +54,7 @@ collections:
       - *title
       - *date
       - *lastmod
-      - &draft { name: draft, label: Draft, widget: boolean, default: false, hint: Turn on to save without publishing }
+      - *draft
       - &description { name: description, label: Description, required: false }
       - *tags
       - { name: external_url, label: External URL, type: url, required: false, hint: "For posts published elsewhere" }
@@ -71,7 +72,7 @@ collections:
       - *lastmod
       - *draft
       - *description
-      - { name: image, label: Cover image, widget: image, required: false }
+      - { name: image, label: Cover image, widget: image, required: false, choose_url: false, accept: "image/jpeg,image/png,image/webp" }
       - { name: tech_stack, label: Tech stack, widget: list, required: false }
       - { name: github_url, label: Source code URL, type: url, required: false }
       - { name: live_url, label: Live demo URL, type: url, required: false }
