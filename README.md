@@ -21,7 +21,7 @@ To link to another page, select the words to link, press Ctrl+K, type part of th
 Open the repository in its dev container, then:
 
 ```sh
-hugo server
+hugo server -D
 hugo new notes/kalman-filter.md
 ```
 
@@ -34,9 +34,9 @@ hugo new notes/kalman-filter.md
 | `![Alt](/images/adder-diagram.png)` | A name ending in `-diagram` is inverted in dark mode |
 | `![Title](https://www.youtube.com/watch?v=ID)` | Video |
 | `> [!TIP]` | Callout; also `NOTE`, `IMPORTANT`, `WARNING` and `CAUTION` |
-| `$E = mc^2$` | Maths |
+| `$E = mc^2$` | Maths. Write `\$` for a dollar sign |
 
-The graph on `/notes/` is drawn from the links between pages and coloured by each note's first tag. `draft: true` keeps a page unpublished.
+The graph on `/notes/` is drawn from the links between pages and coloured by each note's first tag. `draft: true` keeps a page unpublished; new posts and projects start that way, and `-D` shows them locally.
 
 ## Deploy
 

@@ -32,7 +32,7 @@ jobs:
         run: hugo --gc --minify --cacheDir "$RUNNER_TEMP/hugo_cache"
 
       - name: Check internal links
-        uses: lycheeverse/lychee-action@v2
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
           args: --offline --include-fragments --no-progress --root-dir ${{ github.workspace }}/public public
 

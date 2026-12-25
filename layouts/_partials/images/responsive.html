@@ -1,5 +1,8 @@
 {{- /* Takes src, alt and optionally class. */ -}}
 {{- $image := partial "images/resource.html" .src -}}
+{{- if not (reflect.IsImageResourceProcessable $image) -}}
+<img src="{{ $image.RelPermalink }}" alt="{{ .alt }}"{{ with .class }} class="{{ . }}"{{ end }} loading="lazy">
+{{- else -}}
 {{- $maxWidth := math.Min $image.Width 1440 | int -}}
 {{- $srcset := slice -}}
 {{- $largest := "" -}}
@@ -11,3 +14,4 @@
 {{- end -}}
 <img src="{{ $largest.RelPermalink }}" srcset="{{ delimit $srcset ", " }}" sizes="auto, (max-width: 46rem) 100vw, 46rem"
   width="{{ $largest.Width }}" height="{{ $largest.Height }}" alt="{{ .alt }}"{{ with .class }} class="{{ . }}"{{ end }} loading="lazy" decoding="async">
+{{- end -}}
