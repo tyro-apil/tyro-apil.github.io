@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'none';
+    script-src 'self' https://unpkg.com;
+    style-src 'self' 'unsafe-inline';
+    font-src 'self' data: https://cdn.jsdelivr.net;
+    img-src 'self' blob: data: https://*.githubusercontent.com https://i.ytimg.com;
+    media-src blob:;
+    frame-src blob:;
+    manifest-src blob:;
+    worker-src 'self' blob:;
+    connect-src 'self' blob: data: https://unpkg.com https://api.github.com https://www.githubstatus.com;
+    base-uri 'none';
+    form-action 'none'">
+  <title>Editor</title>
+</head>
+<body>
+  <script src="https://unpkg.com/@sveltia/cms@5.21.1/dist/sveltia-cms.js" integrity="sha384-fAS9cxOm8aTDN1+V7InXBbbyILaYRpUS/HJZ5dyFBRdhwkPXxcrb9xQBHumXJjrZ" crossorigin="anonymous"></script>
+  <script src="youtube.js"></script>
+</body>
+</html>
