@@ -62,7 +62,7 @@
       if (isFitted) return;
       isFitted = true;
       graph.zoomToFit(0, 40);
-      graph.zoom(Math.min(graph.zoom(), 3));
+      graph.zoom(Math.min(graph.zoom(), 2));
       // Lets linked dots follow when one is dragged.
       graph.cooldownTicks(60);
     });
