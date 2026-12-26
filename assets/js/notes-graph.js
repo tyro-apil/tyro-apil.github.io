@@ -1,39 +1,34 @@
 (() => {
-  const NODE_SIZE = 3;
-  const TITLE_LENGTH = 24;
+  const COLORS = ["#c98914", "#4189ad", "#3f9142", "#c55f1a", "#6a72d9", "#5e998a", "#968674"];
 
   const container = document.getElementById("notes-graph");
   const { nodes, links } = JSON.parse(container.dataset.graph);
 
   const nodesById = new Map(nodes.map((node) => [node.id, node]));
-  nodes.forEach((node) => { node.neighbours = new Set([node]); });
-  links.forEach(({ source, target }) => {
-    nodesById.get(source).neighbours.add(nodesById.get(target));
-    nodesById.get(target).neighbours.add(nodesById.get(source));
-  });
+  nodes.forEach((node) => { node.linkCount = 0; node.hub = node; });
+  links.forEach(({ source }) => { nodesById.get(source).linkCount++; });
+  const radius = (node) => 4 + 3 * Math.sqrt(node.linkCount);
 
-  const tags = [...new Set(nodes.map((node) => node.tag).filter(Boolean))];
-  const nodeColor = (node) => {
-    if (!node.isNote) return "#999";
-    if (!node.tag) return "#42a5f5";
-    // Golden-angle steps keep consecutive hues distinct.
-    return `hsl(${(tags.indexOf(node.tag) * 137.5 + 20) % 360}, 60%, 50%)`;
+  // Each page follows its biggest neighbour; pages that end up at the same hub form a cluster.
+  links.forEach(({ source, target }) => {
+    const [a, b] = [nodesById.get(source), nodesById.get(target)];
+    if (b.linkCount > a.hub.linkCount) a.hub = b;
+    if (a.linkCount > b.hub.linkCount) b.hub = a;
+  });
+  const findHub = (node) => node.hub === node ? node : findHub(node.hub);
+  const hubs = [...new Set(nodes.map(findHub))];
+  nodes.forEach((node) => { node.color = COLORS[hubs.indexOf(findHub(node)) % COLORS.length]; });
+
+  const drawOutline = (node, ctx, zoom) => {
+    ctx.beginPath();
+    ctx.arc(node.x, node.y, radius(node), 0, 2 * Math.PI);
+    ctx.strokeStyle = "#000";
+    ctx.lineWidth = 0.75 / zoom;
+    ctx.stroke();
   };
 
   const textColor = () => getComputedStyle(container).color;
   const isLinkHovered = (link) => hovered && (link.source === hovered || link.target === hovered);
-  const truncate = (title) => title.length > TITLE_LENGTH ? `${title.slice(0, TITLE_LENGTH - 1)}…` : title;
-
-  const drawTitle = (node, ctx, zoom) => {
-    const isVisible = hovered ? hovered.neighbours.has(node) : zoom >= 1.5;
-    if (!isVisible) return;
-    ctx.font = `${12 / zoom}px system-ui, sans-serif`;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "top";
-    ctx.fillStyle = textColor();
-    const radius = NODE_SIZE * Math.sqrt(node.neighbours.size);
-    ctx.fillText(node === hovered ? node.title : truncate(node.title), node.x, node.y + radius + 3 / zoom);
-  };
 
   // Without this, unlinked notes drift out of view.
   const pullToCentre = (alpha) => nodes.forEach((node) => {
@@ -48,13 +43,13 @@
     .graphData({ nodes, links })
     .width(container.clientWidth)
     .height(container.clientHeight)
-    .nodeLabel(() => "")
-    .nodeVal((node) => node.neighbours.size)
-    .nodeRelSize(NODE_SIZE)
-    .nodeColor(nodeColor)
+    .nodeLabel("title")
+    .nodeVal((node) => radius(node) ** 2)
+    .nodeRelSize(1)
+    .nodeColor("color")
     .nodeCanvasObjectMode(() => "after")
-    .nodeCanvasObject(drawTitle)
-    .linkColor((link) => isLinkHovered(link) ? textColor() : "#8886")
+    .nodeCanvasObject(drawOutline)
+    .linkColor((link) => isLinkHovered(link) ? textColor() : "#888a")
     .onNodeHover((node) => { hovered = node; redraw(); })
     .onNodeClick((node) => { location.href = node.url; })
     // A plain wheel keeps scrolling the page.
@@ -69,10 +64,10 @@
       graph.zoom(Math.min(graph.zoom(), 3));
     });
 
-  graph.d3Force("charge").strength(-90);
+  graph.d3Force("charge").strength(-60);
 
   const redraw = () => graph.nodeColor(graph.nodeColor());
 
-  addEventListener("resize", () => graph.width(container.clientWidth));
+  addEventListener("resize", () => graph.width(container.clientWidth).height(container.clientHeight));
   new MutationObserver(redraw).observe(document.documentElement, { attributeFilter: ["data-theme"] });
 })();
