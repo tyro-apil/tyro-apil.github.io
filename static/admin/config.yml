@@ -1,0 +1,87 @@
+backend:
+  name: github
+  repo: tyro-apil/tyro-apil.github.io
+  branch: main
+  auth_methods: [token]
+  commit_messages:
+    create: "content: add {{collection}} “{{slug}}”"
+    update: "content: update {{collection}} “{{slug}}”"
+    delete: "content: delete {{collection}} “{{slug}}”"
+    uploadMedia: "content: upload {{path}}"
+    deleteMedia: "content: delete {{path}}"
+
+site_url: https://apilchaudhary.com.np
+media_folder: assets/images
+public_folder: /images
+media_libraries:
+  all:
+    slugify_filename: true
+    transformations:
+      raster_image: { format: webp, quality: 85, width: 2048, height: 2048 }
+
+output:
+  omit_empty_optional_fields: true
+
+collections:
+  - name: notes
+    label: Notes
+    label_singular: note
+    folder: content/notes
+    preview_path: notes/{{slug}}/
+    create: true
+    fields:
+      - &title { name: title, label: Title }
+      - &date { name: date, label: Date, widget: datetime, type: date, default: "{{now}}" }
+      - &lastmod { name: lastmod, label: Last edited, widget: datetime, type: date, auto_now: true }
+      - &draft { name: draft, label: Draft, widget: boolean, default: false, hint: Turn on to save without publishing }
+      - &tags { name: tags, label: Tags, widget: list, required: false }
+      - &body
+        name: body
+        label: Text
+        widget: richtext
+        required: false
+        math: true
+        link_format: file
+        editor_components: [code-block, image, table, youtube]
+
+  - name: posts
+    label: Blog
+    label_singular: post
+    folder: content/posts
+    preview_path: posts/{{slug}}/
+    create: true
+    fields:
+      - *title
+      - *date
+      - *lastmod
+      - *draft
+      - &description { name: description, label: Description, required: false }
+      - *tags
+      - { name: external_url, label: External URL, type: url, required: false, hint: "For posts published elsewhere" }
+      - *body
+
+  - name: projects
+    label: Projects
+    label_singular: project
+    folder: content/projects
+    preview_path: projects/{{slug}}/
+    create: true
+    fields:
+      - *title
+      - *date
+      - *lastmod
+      - *draft
+      - *description
+      - { name: image, label: Cover image, widget: image, required: false, choose_url: false, accept: "image/jpeg,image/png,image/webp" }
+      - { name: tech_stack, label: Tech stack, widget: list, required: false }
+      - { name: github_url, label: Source code URL, type: url, required: false }
+      - { name: live_url, label: Live demo URL, type: url, required: false }
+      - *tags
+      - *body
+
+  - name: pages
+    label: Pages
+    files:
+      - { name: home, label: Home, file: content/_index.md, fields: [*title, *body] }
+      - { name: about, label: About, file: content/about.md, fields: [*title, *body] }
+      - { name: notes, label: Notes introduction, file: content/notes/_index.md, fields: [*title, *description, *body] }
