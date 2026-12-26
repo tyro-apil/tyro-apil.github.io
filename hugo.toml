@@ -4,7 +4,7 @@ locale = "en"
 timeZone = "Asia/Kathmandu"
 
 [params]
-  tagline = "Robotics & AI | Cloud Computing"
+  tagline = "Linux Systems & Networking | Robotics & AI"
   description = "Apil Chaudhary's personal website"
   avatar = "images/avatar.webp"
   since = 2025

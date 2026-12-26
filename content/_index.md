@@ -2,4 +2,4 @@
 title: Apil Chaudhary
 ---
 
-Computer Engineering student at Pulchowk Campus, exploring robotics, computer vision and reinforcement learning.
+Associate Systems Engineer at [Guardsix](https://guardsix.com), a cybersecurity company, and a Computer Engineering graduate from Pulchowk Campus. I'm interested in Linux systems, computer networking, robotics and computer vision.
