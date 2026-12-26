@@ -20,7 +20,7 @@ hugo new notes/kalman-filter.md
 | `> [!TIP]` | Callout; also `NOTE`, `IMPORTANT`, `WARNING` and `CAUTION` |
 | `$E = mc^2$` | Maths. Write `\$` for a dollar sign |
 
-The graph on `/notes/` is drawn from the links between pages and coloured by each note's first tag. `draft: true` keeps a page unpublished; new posts and projects start that way, and `-D` shows them locally.
+The graph on `/notes/` is drawn from the links between pages. A page that links to more pages gets a bigger dot, and each cluster of linked pages shares a colour. `draft: true` keeps a page unpublished; new posts and projects start that way, and `-D` shows them locally.
 
 ## Deploy
 

@@ -235,7 +235,17 @@ math[display="block"] { margin: 1.5rem 0; overflow-x: auto; overflow-y: hidden; 
 .backlinks { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
 .backlinks h2 { margin-top: 0; font-size: 1rem; }
 
-#notes-graph { height: 26rem; margin: 1.5rem 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+/* Wider than the text column, but never narrower. */
+#notes-graph {
+  --width: max(100%, min(100vw - 4rem, 75rem));
+  width: var(--width);
+  height: max(26rem, 75vh);
+  margin: 1.5rem calc(50% - var(--width) / 2) 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
 
 @media (max-width: 40rem) {
   .site-header { padding-bottom: 2rem; }

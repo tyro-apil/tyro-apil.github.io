@@ -14,15 +14,14 @@
 {{- range uniq $pages -}}
   {{- $nodes = $nodes | append (dict
     "id" .Path
-    "title" .Title
+    "title" (htmlEscape .Title)
     "url" .RelPermalink
-    "isNote" (eq .Section "notes")
-    "tag" (index (.Params.tags | default slice) 0)
   ) -}}
 {{- end -}}
 {{- with $nodes }}
 <div id="notes-graph" role="img" aria-label="Graph of linked notes; every note is also listed below"
   data-graph="{{ dict "nodes" . "links" $links | jsonify }}"></div>
+<p class="caption">Hover over a dot for its name. The more pages it links to, the bigger it is. Pages around the same topic share a colour.</p>
 <script defer src="https://cdn.jsdelivr.net/npm/force-graph@1.52.1/dist/force-graph.min.js"
   integrity="sha384-yTAwaUZdzNyxgxuYsSZM0SG/T3mvf8HJA+zSLp+KfDjAvZnInH9jQ1JKnCJsiGOJ" crossorigin="anonymous"></script>
 {{- with resources.Get "js/notes-graph.js" | minify | fingerprint }}
