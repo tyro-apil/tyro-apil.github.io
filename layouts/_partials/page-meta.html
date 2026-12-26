@@ -1,0 +1,12 @@
+<p class="meta">
+  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format site.Params.dateFormat }}</time>
+  {{- if gt .Lastmod .Date }} · edited {{ .Lastmod.Format site.Params.dateFormat }}{{ end }}
+  {{- if .Content }} · {{ .ReadingTime }} min read{{ end }}
+</p>
+{{- with .GetTerms "tags" }}
+<p class="tags">
+  {{- range . }}
+  <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+  {{- end }}
+</p>
+{{- end }}

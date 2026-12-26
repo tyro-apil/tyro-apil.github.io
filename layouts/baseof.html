@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="site-title" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+    <nav aria-label="Main">
+      {{- range site.Menus.main }}
+      <a href="{{ .URL }}"{{ if or (eq $ .Page) (and $.Section (eq $.Section .Page.Section)) }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{- end }}
+      <button id="theme-toggle" type="button" aria-label="Toggle dark mode">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1a7 7 0 0 1 0 14z" fill="currentColor"/></svg>
+      </button>
+    </nav>
+  </header>
+  <main id="main">
+    {{ block "main" . }}{{ end }}
+  </main>
+  <footer class="site-footer">
+    <span>© {{ site.Params.since }}–{{ now.Year }} {{ site.Title }}</span>
+    <a href="{{ "index.xml" | relURL }}">RSS</a>
+  </footer>
+</body>
+</html>

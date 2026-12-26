@@ -1,0 +1,34 @@
+{{ define "main" }}
+<section class="intro">
+  {{- $avatar := (partial "images/resource.html" site.Params.avatar).Resize "256x256 webp q85" }}
+  <img class="avatar" src="{{ $avatar.RelPermalink }}" width="128" height="128" alt="Portrait of {{ site.Title }}" fetchpriority="high">
+  <div>
+    <h1>{{ site.Title }}</h1>
+    <p class="tagline">{{ site.Params.tagline }}</p>
+    {{ .Content }}
+    <p class="links">
+      {{- range site.Params.social }}
+      <a href="{{ .url }}" rel="me" target="_blank">{{ .name }}</a>
+      {{- end }}
+    </p>
+  </div>
+</section>
+
+{{ with site.GetPage "/projects" }}
+<section>
+  <header class="section-header"><h2>Projects</h2><a href="{{ .RelPermalink }}">View all</a></header>
+  <div class="cards">
+    {{ range first 2 .RegularPages }}{{ partial "project-card.html" . }}{{ end }}
+  </div>
+</section>
+{{ end }}
+
+{{ range slice "/posts" "/notes" }}
+{{ with site.GetPage . }}
+<section>
+  <header class="section-header"><h2>{{ .Title }}</h2><a href="{{ .RelPermalink }}">View all</a></header>
+  {{ partial "page-list.html" (first 5 .RegularPagesRecursive.ByDate.Reverse) }}
+</section>
+{{ end }}
+{{ end }}
+{{ end }}

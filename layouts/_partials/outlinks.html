@@ -1,0 +1,10 @@
+{{- /* Returns the paths of the pages this page links to with [text](page.md).
+     shortcut: scans raw Markdown, so links inside code samples count too; revisit if that causes bogus backlinks. */ -}}
+{{- $page := . -}}
+{{- $paths := slice -}}
+{{- range findRESubmatch `\]\(([^)\s#:]+\.md)[)\s#]` .RawContent -}}
+  {{- with $page.GetPage (index . 1) -}}
+    {{- $paths = $paths | append .Path -}}
+  {{- end -}}
+{{- end -}}
+{{- return uniq $paths -}}

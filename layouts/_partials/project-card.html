@@ -1,0 +1,9 @@
+<article class="card">
+  {{- with .Params.image }}
+  {{- $image := (partial "images/resource.html" .).Fill "720x405 webp q80" }}
+  <img src="{{ $image.RelPermalink }}" width="{{ $image.Width }}" height="{{ $image.Height }}" alt="" loading="lazy" decoding="async">
+  {{- end }}
+  <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  {{ with .Description }}<p>{{ . }}</p>{{ end }}
+  {{ with .Params.tech_stack }}<p class="meta">{{ delimit . " · " }}</p>{{ end }}
+</article>

@@ -1,0 +1,8 @@
+<ul class="page-list">
+  {{- range . }}
+  <li>
+    <a href="{{ .Params.external_url | default .RelPermalink }}">{{ .Title }}{{ if .Params.external_url }} ↗{{ end }}</a>
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format site.Params.dateFormat }}</time>
+  </li>
+  {{- end }}
+</ul>

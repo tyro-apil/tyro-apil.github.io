@@ -1,0 +1,30 @@
+{{- /* Graph of all notes, plus any other page linked to or from one. */ -}}
+{{- $pages := where site.RegularPages "Section" "notes" -}}
+{{- $links := slice -}}
+{{- range $from := site.RegularPages -}}
+  {{- range partialCached "outlinks.html" $from $from.Path -}}
+    {{- $to := site.GetPage . -}}
+    {{- if and $to.IsPage (ne $from $to) (or (eq $from.Section "notes") (eq $to.Section "notes")) -}}
+      {{- $pages = $pages | append $from $to -}}
+      {{- $links = $links | append (dict "source" $from.Path "target" $to.Path) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $nodes := slice -}}
+{{- range uniq $pages -}}
+  {{- $nodes = $nodes | append (dict
+    "id" .Path
+    "title" (htmlEscape .Title)
+    "url" .RelPermalink
+  ) -}}
+{{- end -}}
+{{- with $nodes }}
+<div id="notes-graph" role="img" aria-label="Graph of linked notes; every note is also listed below"
+  data-graph="{{ dict "nodes" . "links" $links | jsonify }}"></div>
+<p class="caption">Hover over a dot for its name. The more pages it links to, the bigger it is. Pages around the same topic share a colour.</p>
+<script defer src="https://cdn.jsdelivr.net/npm/force-graph@1.52.1/dist/force-graph.min.js"
+  integrity="sha384-yTAwaUZdzNyxgxuYsSZM0SG/T3mvf8HJA+zSLp+KfDjAvZnInH9jQ1JKnCJsiGOJ" crossorigin="anonymous"></script>
+{{- with resources.Get "js/notes-graph.js" | minify | fingerprint }}
+<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{- end }}
+{{- end }}
