@@ -6,7 +6,7 @@ Hi, I'm **Apil Chaudhary**. I've been an Associate Systems Engineer at [Guardsix
 
 ## Systems and networking
 
-I enjoy learning how Linux systems and the Internet work underneath. Much of that started with the [Asia Pacific Internet Engineering (APIE) Program](https://apie.soi.asia/), where I attended the e-Workshop, the [APIE Camp](https://apie.soi.asia/camp/) in Malang, Indonesia (February 2025) and the Advanced Camp in Tokyo, Japan (June 2026). At the Malang camp, I configured Cisco routers, DNS and web servers, and AWS services, and built a sensor data collection system ([digital badge](https://inxignia.soi.asia/public/collections/c8f3fd847d2a2ab20f384fc513d079d2)).
+I enjoy learning how Linux systems and the Internet work underneath. Much of that started with the [Asia Pacific Internet Engineering (APIE) Program](https://apie.soi.asia/), where I attended the e-Workshop, the [APIE Camp](https://apie.soi.asia/camp/) in Malang, Indonesia (February 2025) and the Advanced Camp in Tokyo, Japan (June 2026). At the Malang camp, I configured Cisco routers, DNS and web servers, and AWS services ([digital badge](https://inxignia.soi.asia/public/collections/c8f3fd847d2a2ab20f384fc513d079d2)).
 
 ## Robotics and computer vision
 
