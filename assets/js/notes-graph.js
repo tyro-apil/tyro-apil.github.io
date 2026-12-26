@@ -55,13 +55,16 @@
     // A plain wheel keeps scrolling the page.
     .enableZoomInteraction((event) => event.ctrlKey || event.type !== "wheel")
     .d3Force("centre-pull", pullToCentre)
-    .warmupTicks(150)
-    .cooldownTicks(60)
+    // Settle the layout before the first frame, so nothing moves or resizes on screen.
+    .warmupTicks(210)
+    .cooldownTicks(0)
     .onEngineStop(() => {
       if (isFitted) return;
       isFitted = true;
       graph.zoomToFit(0, 40);
       graph.zoom(Math.min(graph.zoom(), 3));
+      // Lets linked dots follow when one is dragged.
+      graph.cooldownTicks(60);
     });
 
   graph.d3Force("charge").strength(-60);
